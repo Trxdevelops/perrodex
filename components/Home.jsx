@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 function Home() {
   return (
     <section>
@@ -5,6 +7,12 @@ function Home() {
       <p className="mt-2 text-slate-600">
         El catálogo de razas de perro con una ficha numerada para cada una.
       </p>
+      <Link
+        href="/razas"
+        className="mt-6 inline-block rounded-lg bg-marca px-4 py-2 font-medium text-white hover:bg-marca-oscuro"
+      >
+        Ver el catálogo
+      </Link>
     </section>
   )
 }
