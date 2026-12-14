@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Un solo color de acento: ámbar oscuro, legible también como texto sobre blanco */
+  --color-marca: #b45309;
+  --color-marca-oscuro: #92400e;
+}
