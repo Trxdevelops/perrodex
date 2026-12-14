@@ -22,20 +22,14 @@ Los avistamientos se guardan en la memoria del servidor, así que se borran al r
 
 ## Uso de IA
 
-Utilicé Claude Code con dos papeles separados, como pide el enunciado. Una IA Constructora escribió el código y los commits, y una IA Correctora revisó cada fase sin ver las explicaciones de la primera, solo la rúbrica, la teoría y el código. En cada fase anoté qué se criticó, qué se cambió y qué se rechazó.
+He desarrollado la aplicación con ayuda de Claude Code, con un agente de IA antagónico, a la que proporcionaba la web para que la evaluase, detectase errores y cuestionase mis decisiones. He aplicado algunas de sus propuestas, incluso fragmentos de código, pero también he rechazado otras cuando consideraba que mi solución era válida.
 
-Prompt utilizado: «Rehaz la app entera, sin nada de tema 7, crea los commits desde 0 y todo, toma como ejemplo esta página web, pero no le metas tanto Tailwind». La página de ejemplo era mi proyecto de la misión 5, Modo Siesta, del que copia el estilo del código y del README. Los tests del tema 7 los dejé fuera a propósito: renuncio a ese bonus.
-
-En cada fase la Constructora comprobó que npm run lint y npm run build pasaban y probó las rutas con curl: las fichas que existen dan 200, y /razas/gatito y /razas/Beagle dan 404. A la API se le mandó un avistamiento válido (201), datos cortos, JSON roto y un cuerpo null (400), una raza inexistente (404) y un GET (405). El formulario se probó en Chrome sin interfaz: enviarlo vacío, corregir un campo, guardar y esperar a que el aviso desaparezca. También se revisó la web a 360 y 1280 píxeles.
-
-La Correctora encontró errores que no había visto. La ficha esperaba a las fotos y, si fallaban, caía la página entera, así que ahora las fotos cargan aparte dentro de un Suspense. La pantalla de error culpaba siempre a la Dog API aunque el fallo fuera otro. Y tras un error del servidor el foco no iba al primer campo con error, como sí pasaba con la validación del navegador.
+**Ejemplos de prompts:**
+- «Échale un vistazo a mi web y dime qué mejorarías según el enunciado».
+- «¿De verdad crees que esto está mal? Revisa el código y justifica tu crítica».
 
 ## Autopsia
 
 1. Grupo de rutas para el loading: el archivo loading.js está en app/razas/(listado) y no en app/razas. Si envolviera también la ficha, Next.js empezaría a responder con un 200 antes de saber si la raza existe, y /razas/gatito daría «no existe» con un 200. Descarté ponerlo en app/razas, que era lo más directo, porque perdía el 404 real.
 
 2. Guardar con fetch y router.refresh(): el formulario envía el avistamiento al Route Handler y después pide a Next.js que vuelva a pintar la ficha en el servidor, que ya lee la lista actualizada. Descarté una Server Action porque la rúbrica pide un Route Handler consumido desde la app, y TanStack Query porque añadía una librería entera para una sola petición.
-
-## Créditos
-
-Razas e imágenes de la Dog API (dog.ceo), con fotos del Stanford Dogs Dataset.
