@@ -10,7 +10,7 @@ function Avistamientos({ ficha }) {
   const avistamientos = listarAvistamientos(ficha.slug)
 
   return (
-    <section className="mt-6 rounded-xl bg-white p-6 shadow-sm">
+    <section className="mt-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
       <h2 className="text-xl font-bold">
         Avistamientos ({avistamientos.length})
       </h2>

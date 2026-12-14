@@ -5,7 +5,7 @@ function TarjetaRaza({ ficha }) {
   return (
     <Link
       href={`/razas/${ficha.slug}`}
-      className="block rounded-xl border-t-4 border-marca bg-white p-5 shadow-sm hover:shadow-md"
+      className="block rounded-xl border-t-4 border-marca bg-white p-5 shadow-sm hover:shadow-md focus-visible:shadow-md focus-visible:ring-2 focus-visible:ring-marca-oscuro"
     >
       <span className="font-mono text-sm text-marca">
         {formatearNumero(ficha.numero)}

@@ -112,7 +112,7 @@ function FormAvistamiento({ raza }) {
         <button
           type="submit"
           disabled={estado === 'enviando'}
-          className="rounded-lg bg-marca px-4 py-2 font-medium text-white hover:bg-marca-oscuro disabled:opacity-60"
+          className="rounded-lg bg-marca px-4 py-2 font-medium text-white hover:bg-marca-oscuro focus-visible:ring-2 focus-visible:ring-marca-oscuro focus-visible:ring-offset-2 disabled:opacity-60"
         >
           {estado === 'enviando' ? 'Guardando…' : 'Guardar avistamiento'}
         </button>

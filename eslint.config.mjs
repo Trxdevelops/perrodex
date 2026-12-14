@@ -5,9 +5,8 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   // next/image no entra en el temario: las fotos van con <img>
   { rules: { '@next/next/no-img-element': 'off' } },
-  // Override default ignores of eslint-config-next.
   globalIgnores([
-    // Default ignores of eslint-config-next:
+    // carpetas generadas que no hay que revisar
     '.next/**',
     'out/**',
     'build/**',

@@ -14,7 +14,7 @@ async function Home() {
       </p>
       <Link
         href="/razas"
-        className="mt-6 inline-block rounded-lg bg-marca px-4 py-2 font-medium text-white hover:bg-marca-oscuro"
+        className="mt-6 inline-block rounded-lg bg-marca px-4 py-2 font-medium text-white hover:bg-marca-oscuro focus-visible:ring-2 focus-visible:ring-marca-oscuro focus-visible:ring-offset-2"
       >
         Ver el catálogo
       </Link>

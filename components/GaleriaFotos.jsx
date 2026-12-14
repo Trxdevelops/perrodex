@@ -8,7 +8,7 @@ async function GaleriaFotos({ slug, nombre }) {
   } catch {
     // Sin fotos la ficha sigue sirviendo: se avisa aquí en vez de tirar la página
     return (
-      <p role="alert">
+      <p role="alert" className="text-red-700">
         No se han podido cargar las fotos. Recarga para reintentar.
       </p>
     )
@@ -26,6 +26,7 @@ async function GaleriaFotos({ slug, nombre }) {
         <li key={url}>
           <img
             src={url}
+            loading="lazy"
             alt={`${nombre}, foto ${indice + 1} de ${fotos.length}`}
             className="aspect-square w-full rounded-lg object-cover"
           />

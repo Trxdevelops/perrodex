@@ -1,4 +1,4 @@
-/** @type {import('next').NextConfig} */
+// Tailwind v4 con Turbopack
 const nextConfig = {
   turbopack: {
     rules: {

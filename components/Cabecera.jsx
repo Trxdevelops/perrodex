@@ -17,7 +17,7 @@ function Cabecera() {
             <Link
               key={enlace.href}
               href={enlace.href}
-              className="hover:underline"
+              className="py-2 hover:underline focus-visible:underline"
             >
               {enlace.texto}
             </Link>
