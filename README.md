@@ -6,11 +6,13 @@ Catálogo de razas de perro hecho con Next.js 16 (App Router), JavaScript y Tail
 
 ## Cómo probarlo
 
+Versión publicada: https://perrodex.vercel.app. Allí los avistamientos se guardan pero pueden no aparecer, porque en Vercel cada función tiene su propia memoria; en local funcionan siempre.
+
 Instala las dependencias con npm install y ejecuta npm run dev. No hace falta ninguna clave, porque la Dog API es pública.
 
 Abre http://localhost:3000 y pulsa Ver el catálogo. En /razas cada tarjeta lleva su número de ficha. Entra en una raza, por ejemplo /razas/beagle, y apunta un avistamiento con el nombre del perro y dónde lo viste. Si lo envías vacío, los errores salen junto a cada campo. Al guardar aparece un aviso que se va solo y el contador sube. Una raza que no existe, como /razas/gatito, da la página 404.
 
-npm run lint revisa el código, npm run format ordena las clases con prettier-plugin-tailwindcss y npm run build genera la versión de producción.
+npm run lint revisa el código, npm run format pasa Prettier por el código y ordena las clases de Tailwind y npm run build genera la versión de producción.
 
 ## Estructura
 
