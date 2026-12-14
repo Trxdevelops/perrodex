@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "format": "prettier --write app components"
+    "format": "prettier --write app components lib"
   },
   "dependencies": {
     "next": "16.5.1",

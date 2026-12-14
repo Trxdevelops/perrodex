@@ -1,11 +1,15 @@
 import Link from 'next/link'
+import { obtenerFichas } from '../lib/dogApi.js'
 
-function Home() {
+async function Home() {
+  const fichas = await obtenerFichas()
+
   return (
     <section>
       <h1 className="text-3xl font-bold">Perrodex</h1>
       <p className="mt-2 text-slate-600">
-        El catálogo de razas de perro con una ficha numerada para cada una.
+        El catálogo de razas de perro con una ficha numerada para cada una. Ya
+        hay {fichas.length} razas registradas: entra en una y mira sus fotos.
       </p>
       <Link
         href="/razas"

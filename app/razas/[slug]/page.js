@@ -1,1 +1,1 @@
-export { default } from '../../../components/FichaRaza.jsx'
+export { default, generateMetadata } from '../../../components/FichaRaza.jsx'
